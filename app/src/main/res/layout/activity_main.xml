@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The <layout> tag is the root element for Data Binding layouts.
+     It tells Android that this XML file will use Data Binding features. -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The <data> block is where you declare variables that you want to bind to the UI elements. -->
+    <data>
+        <!-- A <variable> tag declares a data variable.
+             'name' is the name of the variable you'll use in the layout (e.g., 'quotes').
+             'type' is the fully qualified class name of the data type this variable will hold.
+             In this case, it's a simple String, which will be used to display text. -->
+        <variable
+            name="quotes"
+            type="String" />
+
+    </data>
+
+    <!-- ScrollView is a layout that allows its content to be scrolled if it's larger than the screen.
+         It can only have one direct child. -->
+    <ScrollView
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MainActivity">
+
+        <!-- LinearLayout arranges its children in a single row or column.
+             Here, orientation="vertical" means children will be stacked one below the other. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- A Button UI component. -->
+            <Button
+                android:id="@+id/btnAddQuote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="32dp"
+                android:text="Insert Quote" />
+
+            <!-- A TextView UI component to display text. -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="32dp"
+                android:text="@{quotes}" />
+            <!-- Data Binding in action:
+                 android:text="@{quotes}" binds the 'text' property of this TextView
+                 directly to the 'quotes' variable declared in the <data> block.
+                 Whenever the 'quotes' variable's value changes, this TextView's text
+                 will automatically update, without needing findViewById() or setText()
+                 in the Activity/Fragment. -->
+
+
+        </LinearLayout>
+
+    </ScrollView>
+</layout>

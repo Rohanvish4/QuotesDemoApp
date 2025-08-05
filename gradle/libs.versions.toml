@@ -1,0 +1,57 @@
+# gradle/libs.versions.toml
+
+# [versions] section: This is where you define version numbers for your dependencies and plugins.
+# By defining them here, you can reuse them across multiple modules and easily update them in one place.
+[versions]
+agp = "8.11.1" # Version of the Android Gradle Plugin (AGP).
+# artifactid = "version" # This line seems like a placeholder. You can remove it if it's not used.
+kotlin = "1.9.23" # ⭐ IMPORTANT: Set to Kotlin 1.9.x for compatibility with Room 2.6.1.
+# Newer Kotlin 2.0.x versions might cause metadata compatibility issues with older Room versions.
+coreKtx = "1.16.0" # Version for AndroidX Core KTX library.
+junit = "4.13.2" # Version for JUnit 4 testing library.
+junitVersion = "1.3.0" # Version for AndroidX JUnit testing library.
+espressoCore = "3.7.0" # Version for Espresso UI testing library.
+appcompat = "1.7.1" # Version for AndroidX AppCompat library.
+material = "1.12.0" # Version for Material Design Components library.
+activity = "1.10.1" # Version for AndroidX Activity KTX library.
+constraintlayout = "2.2.1" # Version for ConstraintLayout library.
+
+# New/Updated versions for Room, Coroutines, and Lifecycle components.
+room = "2.6.1"         # Latest stable version for Room Persistence Library.
+coroutines = "1.8.1"   # Latest stable version for Kotlin Coroutines library.
+lifecycle = "2.8.0"    # Latest stable version for Android Lifecycle components (ViewModel, LiveData).
+
+# [libraries] section: Here you define aliases for your dependencies.
+# These aliases will be used in your 'app/build.gradle.kts' file.
+# The format is { group = "...", name = "...", version.ref = "version_name" }.
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+# Room Libraries
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" } # Room's Kotlin extensions for Coroutines
+
+# Kotlin Coroutines Libraries
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+
+# Android Lifecycle Libraries (ViewModel and LiveData)
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycle" }
+
+# [plugins] section: Here you define aliases for the Gradle plugins used in your project.
+# The format is { id = "plugin.id", version.ref = "version_name" }.
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" } # Alias for the Android Application plugin.
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" } # Alias for the Kotlin Android plugin.
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" } # Alias for the Kapt (Kotlin Annotation Processing Tool) plugin.
+# Its version is tied to your main Kotlin version.
